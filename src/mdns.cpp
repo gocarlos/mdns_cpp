@@ -355,6 +355,7 @@ static int query_callback(int sock, const struct sockaddr *from, size_t addrlen,
   record.origin = fromaddrstr;
   record.rclass = rclass;
   record.ttl = ttl;
+  record.name = to_std_str(entrystr);
 
   if (rtype == MDNS_RECORDTYPE_PTR) {
     mdns_string_t namestr =
