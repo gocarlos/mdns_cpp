@@ -52,10 +52,11 @@ struct Record {
   std::variant<std::string, std::map<std::string, std::string>, SRVRecord> content;
   uint16_t rclass;
   uint32_t ttl;
+  std::string name;
 
   bool operator==(const Record &other) const {
-    return std::tie(origin, type, content, rclass, ttl) ==
-           std::tie(other.origin, other.type, other.content, other.rclass, other.ttl);
+    return std::tie(origin, type, content, rclass, ttl, name) ==
+           std::tie(other.origin, other.type, other.content, other.rclass, other.ttl, other.name);
   }
 };
 
